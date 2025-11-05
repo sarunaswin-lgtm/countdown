@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASWIN's Office Days Countdown 💼</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #fff;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .countdown {
+      display: flex;
+      gap: 1rem;
+      font-size: 2rem;
+      font-weight: bold;
+      margin-top: 20px;
+      animation: pop 2s ease-in-out infinite alternate;
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 20px 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .box:hover {
+      transform: scale(1.1);
+    }
+
+    .emoji {
+      font-size: 2rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pop {
+      from { transform: scale(1); }
+      to { transform: scale(1.05); }
+    }
+
+    footer {
+      position: absolute;
+      bottom: 10px;
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <h1>👋 Hello <span style="color:#FFD700;">ASWIN</span>!<br>Your Office Countdown Has Begun ⏳</h1>
+
+  <div class="countdown">
+    <div class="box">
+      <div id="days">0</div>
+      <div>Days 🗓️</div>
+    </div>
+    <div class="box">
+      <div id="hours">0</div>
+      <div>Hours ⏰</div>
+    </div>
+    <div class="box">
+      <div id="minutes">0</div>
+      <div>Minutes ⌛</div>
+    </div>
+    <div class="box">
+      <div id="seconds">0</div>
+      <div>Seconds ⏱️</div>
+    </div>
+  </div>
+
+  <footer>💼 Started on July 2, 2025 | 2-Year Agreement Ends July 2, 2027 🎯 (Time Zone: India 🇮🇳)</footer>
+
+  <script>
+    function updateCountdown() {
+      const startDate = new Date('2025-07-02T00:00:00+05:30').getTime(); // IST Time
+      const endDate = new Date('2027-07-02T00:00:00+05:30').getTime(); // IST Time
+      const now = new Date().getTime() + (5.5 * 60 * 60 * 1000 - new Date().getTimezoneOffset() * 60 * 1000); // Convert to IST
+
+      const remaining = endDate - now;
+      const daysLeft = Math.ceil(remaining / (1000 * 60 * 60 * 24));
+      const hours = Math.ceil((remaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.ceil((remaining % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.ceil((remaining % (1000 * 60)) / 1000);
+
+      document.getElementById('days').textContent = daysLeft;
+      document.getElementById('hours').textContent = hours;
+      document.getElementById('minutes').textContent = minutes;
+      document.getElementById('seconds').textContent = seconds;
+
+      if (remaining < 0) {
+        document.querySelector('.countdown').innerHTML = '<h2>🎉 Congratulations ASWIN! Your 2-Year Agreement Completed! 🥳</h2>';
+      }
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
